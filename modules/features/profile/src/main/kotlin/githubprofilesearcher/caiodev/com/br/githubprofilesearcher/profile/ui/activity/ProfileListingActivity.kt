@@ -181,8 +181,7 @@ class ProfileListingActivity : ComponentActivity() {
             .toString()
             .isNotEmpty()
 
-    private fun provideRecyclerViewLayoutManager() =
-        binding.profileInfoRecyclerView.layoutManager.castTo<LinearLayoutManager>()
+    private fun provideRecyclerViewLayoutManager() = binding.profileInfoRecyclerView.layoutManager.castTo<LinearLayoutManager>()
 
     private fun launchBrowser(profileUrl: String) {
         startActivity(

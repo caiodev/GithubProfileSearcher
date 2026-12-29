@@ -7,23 +7,24 @@ import githubprofilesearcher.caiodev.com.br.githubprofilesearcher.domain.feature
 import githubprofilesearcher.caiodev.com.br.githubprofilesearcher.ui.extensions.viewmodel.runTaskOnBackground
 import githubprofilesearcher.caiodev.com.br.githubprofilesearcher.ui.feature.profile.uiState.ProfileUIState
 import githubprofilesearcher.caiodev.com.br.githubprofilesearcher.utils.types.string.emptyString
-import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlin.coroutines.CoroutineContext
 import githubprofilesearcher.caiodev.com.br.githubprofilesearcher.resources.R as Resources
 
 internal class ProfileViewModel(
     private val dispatcher: CoroutineContext,
     private val fetchLocalProfileUseCase: IFetchLocalProfileUseCase,
     private val fetchRemoteProfileUseCase: IFetchRemoteProfileUseCase,
-) : ViewModel() {
+) : ViewModel(),
+    ProfileMediator {
     private val _uiState = MutableStateFlow(ProfileUIState())
-    val uiState: StateFlow<ProfileUIState>
+    override val uiState: StateFlow<ProfileUIState>
         get() = _uiState.asStateFlow()
 
-    fun getData(profile: String) {
+    override fun getData(profile: String) {
         encapsulateCall(profile = profile)
     }
 
@@ -37,7 +38,7 @@ internal class ProfileViewModel(
         fetchRemoteProfileUseCase(
             profile,
             true,
-        ).let { (success, error) ->
+        ).let { [success, error] ->
             success.collect { userProfileModel ->
                 userProfileModel?.let {
                     if (it.profileList.isNotEmpty()) {

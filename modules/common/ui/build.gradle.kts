@@ -1,46 +1,13 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
-    alias(dep.plugins.androidLibrary)
-    alias(dep.plugins.composeCompiler)
-    alias(dep.plugins.kotlinPlugin)
+    id("androidComposeLibrary")
+    id("quality")
 }
 
 android {
-    defaultConfig {
-        minSdk =
-            dep.versions.minSdk
-                .get()
-                .toInt()
-        compileSdk =
-            dep.versions.compileSdk
-                .get()
-                .toInt()
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        vectorDrawables.useSupportLibrary = true
-    }
-
     buildFeatures {
         compose = true
         viewBinding = true
     }
-
-    kotlin {
-        jvmToolchain(JvmTarget.JVM_23.target.toInt())
-    }
-
-    packaging {
-        resources {
-            excludes +=
-                setOf(
-                    "/META-INF/{AL2.0,LGPL2.1,LICENSE.md,LICENSE-notice.md,licenses/ASM}",
-                    "win32-x86{/attach_hotspot_windows.dll,-64/attach_hotspot_windows.dll}",
-                    "kotlin{/annotation/annotation,/collections/collections,/coroutines/coroutines," +
-                        "/internal/internal,/kotlin,/ranges/ranges,/reflect/reflect}.kotlin_builtins",
-                )
-        }
-    }
-
     namespace = "githubprofilesearcher.caiodev.com.br.githubprofilesearcher.ui"
 }
 
@@ -52,26 +19,20 @@ dependencies {
     androidTestImplementation(projects.modules.common.testing.instrumented) { because("Android Testing Module") }
     testImplementation(projects.modules.common.testing.jvm) { because("JVM Testing Module") }
 
-    api(dep.appCompat)
-    api(dep.bundles.coil)
+    api(deps.appCompat)
+    api(deps.bundles.coil)
 
-    // Compose
-    api(dep.bundles.compose)
-    api(dep.koinCompose)
-    debugApi(dep.uiToolingCompose)
+    api(deps.bundles.compose)
+    api(deps.koinCompose)
+    debugApi(deps.uiToolingCompose)
 
-    api(dep.bundles.lifecycle)
-    api(dep.bundles.paging)
-    api(dep.bundles.views)
-    api(dep.ktxCore)
-    api(dep.materialDesign)
+    api(deps.bundles.lifecycle)
+    api(deps.bundles.paging)
+    api(deps.bundles.views)
+    api(deps.ktxCore)
+    api(deps.materialDesign)
 
-    androidTestImplementation(dep.bundles.composeTest)
-}
-
-tasks.withType<Test> {
-    systemProperty("includeAndroidResources", "true")
-    useJUnitPlatform()
+    androidTestImplementation(deps.bundles.composeTest)
 }
 
 group = "githubprofilesearcher.caiodev.com.br.githubprofilesearcher.ui"

@@ -1,47 +1,12 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
-    alias(dep.plugins.androidLibrary)
-    alias(dep.plugins.kotlinPlugin)
-    alias(dep.plugins.ksp)
-    alias(dep.plugins.serialization)
+    id("androidLibraryKspSerialization")
+    id("quality")
 }
 
 android {
-    defaultConfig {
-        minSdk =
-            dep.versions.minSdk
-                .get()
-                .toInt()
-        compileSdk =
-            dep.versions.compileSdk
-                .get()
-                .toInt()
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
 
     buildFeatures {
         buildConfig = true
-    }
-
-    kotlin {
-        jvmToolchain(JvmTarget.JVM_23.target.toInt())
-    }
-
-    ksp {
-        arg("room.schemaLocation", "$projectDir/schemas")
-    }
-
-    packaging {
-        resources {
-            excludes +=
-                setOf(
-                    "/META-INF/{AL2.0,LGPL2.1,LICENSE.md,LICENSE-notice.md,licenses/ASM}",
-                    "win32-x86{/attach_hotspot_windows.dll,-64/attach_hotspot_windows.dll}",
-                    "kotlin{/annotation/annotation,/collections/collections,/coroutines/coroutines," +
-                        "/internal/internal,/kotlin,/ranges/ranges,/reflect/reflect}.kotlin_builtins",
-                )
-        }
     }
 
     flavorDimensions.add("version")
@@ -69,25 +34,17 @@ dependencies {
     androidTestImplementation(projects.modules.common.testing.instrumented) { because("Android Testing Module") }
     testImplementation(projects.modules.common.testing.jvm) { because("JVM Testing Module") }
 
-    implementation(dep.bundles.apiConnection)
+    implementation(deps.bundles.apiConnection)
 
-    // Logging
-    debugImplementation(dep.debugChucker)
-    releaseImplementation(dep.releaseChucker)
+    debugImplementation(deps.debugChucker)
+    releaseImplementation(deps.releaseChucker)
 
-    // Room
-    implementation(dep.room)
-    ksp(dep.roomCompiler)
+    implementation(deps.room)
+    ksp(deps.roomCompiler)
 
-    // WorkManager
-    implementation(dep.bundles.workManager)
+    implementation(deps.bundles.workManager)
 
-    androidTestImplementation(dep.workManagerTest)
-}
-
-tasks.withType<Test> {
-    systemProperty("includeAndroidResources", "true")
-    useJUnitPlatform()
+    androidTestImplementation(deps.workManagerTest)
 }
 
 group = "githubprofilesearcher.caiodev.com.br.githubprofilesearcher.data"

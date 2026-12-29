@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
 class ValueCastingTest {
+
     @Test
     fun `castToNullable should return a valid value`() {
         arrayListOf(defaultInteger())

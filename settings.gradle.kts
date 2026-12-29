@@ -3,19 +3,20 @@
 rootProject.name = "GithubProfileSearcher"
 
 dependencyResolutionManagement {
-    defaultLibrariesExtensionName.set("dep")
+    defaultLibrariesExtensionName.set("deps")
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        google()
         mavenCentral()
+        google()
     }
 }
 
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
+        mavenCentral()
         google()
         gradlePluginPortal()
-        mavenCentral()
     }
 }
 

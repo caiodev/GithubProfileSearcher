@@ -1,67 +1,71 @@
 [versions]
 
+#JVM Versioning Metadata
+jvm = '27'
+
 #Android Versioning Metadata
-compileSdk = '36'
+compileSdk = '37'
+minorAPILevel = '2'
 minSdk = '26'
 versionCode = '1'
 versionName = '1.0'
 
-appCompat = '1.7.1'
+appCompat = '1.8.0'
 
-chucker = '4.2.0'
+chucker = '4.4.0'
 
-coil = '3.3.0'
+coil = '3.7.0'
 
 #Compose
 accompanist = '0.37.3'
-activity = '1.12.0-alpha07'
-composeCore = '1.9.0'
-material3 = '1.4.0-beta03'
+activity = '1.14.0-alpha03'
+composeCore = '1.14.0-alpha03'
+material3 = '1.6.0-alpha03'
 
-coroutines = '1.10.2'
+coroutines = '1.12.0-rc01'
 
-gradle = '8.12.2'
+agp = '9.5.3'
 
-koin = '4.1.0'
+koin = '4.3.0-Beta1'
 
-kotlin = '2.2.10'
+kotlin = '2.5.0'
 
-ksp = '2.2.10-2.0.2'
+ksp = '2.3.16'
 
-ktor = '3.2.3'
+ktor = '3.6.3'
 
-ktxCore = '1.17.0'
+ktxCore = '1.20.0'
 
-lifecycle = '2.9.3'
+lifecycle = '2.12.0-rc01'
 
-materialDesign = '1.14.0-alpha04'
+materialDesign = '1.14.0'
 
-paging = '3.3.6'
+paging = '3.6.0-alpha01'
 
 #Quality/Performance
-detekt = '1.23.8'
-ktlint = '1.6.0'
-ktlintPlugin = '13.1.0'
-leakCanary = '3.0-alpha-8'
+detekt = '2.0.0-alpha.8'
+kover = '0.9.11'
+ktlint = '2.0.0'
+ktlintPlugin = '15.0.1'
+leakCanary = '3.0-alpha-9'
 
-room = '2.7.2'
+room = '2.8.5'
 
 #Views/ViewGroups
-constraintLayout = '2.2.1'
+constraintLayout = '2.2.2'
 recyclerView = '1.4.0'
 
-workManager = '2.10.3'
+workManager = '2.12.0'
 
 # Test Dependencies #
 
 archTest = '2.2.0'
-jacoco = '0.8.13'
-junit = '1.3.0'
-junit5 = '5.13.4'
-junit5PlatformLauncher = '1.13.4'
-konsist = '0.17.3'
-mockk = '1.14.5'
-testCore = '1.7.0'
+junit = '1.4.0-alpha04'
+junit5 = '6.2.0-M1'
+junit5PlatformLauncher = '6.2.0-M1'
+konsist = '1.0.0-beta.1'
+mockk = '1.14.13'
+testCore = '1.8.0-alpha04'
 
 [libraries]
 
@@ -88,6 +92,7 @@ accompanistAdaptiveCompose = { group = "com.google.accompanist", name = "accompa
 activityCompose = { group = "androidx.activity", name = "activity-compose", version.ref = "activity" }
 animationCompose = { group = "androidx.compose.animation", name = "animation", version.ref = "composeCore" }
 foundationCompose = { group = "androidx.compose.foundation", name = "foundation", version.ref = "composeCore" }
+lifecycleRuntimeCompose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }
 lifecycleViewModelCompose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
 material3Compose = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
 material3WindowSizeClassCompose = { group = "androidx.compose.material3", name = "material3-window-size-class", version.ref = "material3" }
@@ -134,7 +139,6 @@ workManager = { group = "androidx.work", name = "work-runtime-ktx", version.ref 
 
 # Common #
 coroutinesTest = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
-jacoco = { group = "org.jacoco", name = "org.jacoco.core", version.ref = "jacoco" }
 konsist = { group = "com.lemonappdev", name = "konsist", version.ref = "konsist" }
 
 # JVM #
@@ -168,18 +172,6 @@ testRunner = { group = "androidx.test", name = "runner", version.ref = "testCore
 
 workManagerTest = { group = "androidx.work", name = "work-testing", version.ref = "workManager" }
 
-[plugins]
-
-androidApplication = { id = "com.android.application", version.ref = "gradle" }
-androidLibrary = { id = "com.android.library", version.ref = "gradle" }
-composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
-kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
-kotlinPlugin = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
-ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintPlugin" }
-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
-
 [bundles]
 
 apiConnection = [
@@ -188,12 +180,12 @@ apiConnection = [
     "core",
     "json",
     "logging",
-    "serialization"
+    "serialization",
 ]
 
 coil = [
     "coilComposeAndroid",
-    "coilNetworkClient"
+    "coilNetworkClient",
 ]
 
 compose = [
@@ -201,6 +193,7 @@ compose = [
     "activityCompose",
     "animationCompose",
     "foundationCompose",
+    "lifecycleRuntimeCompose",
     "lifecycleViewModelCompose",
     "material3Compose",
     "material3WindowSizeClassCompose",
@@ -209,33 +202,33 @@ compose = [
     "runtimeTracingCompose",
     "uiCompose",
     "uiToolingCompose",
-    "uiToolingPreviewCompose"
+    "uiToolingPreviewCompose",
 ]
 
 koin = [
     "koinAndroid",
     "koinCoroutines",
-    "koinStartup"
+    "koinStartup",
 ]
 
 koinJvm = [
     "koinCore",
-    "koinCoroutines"
+    "koinCoroutines",
 ]
 
 lifecycle = [
     "lifecycleRuntimeKtx",
-    "lifecycleViewmodelKtx"
+    "lifecycleViewmodelKtx",
 ]
 
 paging = [
     "pagingCompose",
-    "pagingRuntimeKtx"
+    "pagingRuntimeKtx",
 ]
 
 views = [
     "constraintLayout",
-    "recyclerView"
+    "recyclerView",
 ]
 
 workManager = [
@@ -247,13 +240,12 @@ workManager = [
 
 commonTest = [
     "coroutinesTest",
-    "jacoco",
-    "konsist"
+    "konsist",
 ]
 
 composeTest = [
     "composeTestJUnit4",
-    "composeTestManifest"
+    "composeTestManifest",
 ]
 
 instrumentedTest = [
@@ -263,11 +255,11 @@ instrumentedTest = [
     "mockkAgent",
     "mockkAndroid",
     "testCore",
-    "testRunner"
+    "testRunner",
 ]
 
 jvmTest = [
     "junit5Api",
     "koinTest",
-    "mockk"
+    "mockk",
 ]
