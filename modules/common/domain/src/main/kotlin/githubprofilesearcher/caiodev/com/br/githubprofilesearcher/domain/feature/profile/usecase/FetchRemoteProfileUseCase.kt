@@ -5,7 +5,7 @@ import githubprofilesearcher.caiodev.com.br.githubprofilesearcher.domain.feature
 import githubprofilesearcher.caiodev.com.br.githubprofilesearcher.utils.types.string.emptyString
 import kotlinx.coroutines.flow.Flow
 
-class FetchRemoteProfileUseCase(
+internal class FetchRemoteProfileUseCase(
     private val profileRepository: IProfileRemoteRepository,
 ) : IFetchRemoteProfileUseCase {
     private var profileName: String = emptyString()

@@ -3,7 +3,7 @@ package githubprofilesearcher.caiodev.com.br.githubprofilesearcher.domain.featur
 import githubprofilesearcher.caiodev.com.br.githubprofilesearcher.domain.feature.profile.model.UserProfile
 import githubprofilesearcher.caiodev.com.br.githubprofilesearcher.domain.feature.profile.model.UserProfileModel
 
-class FetchLocalProfileUseCase(
+internal class FetchLocalProfileUseCase(
     private val deleteLocalProfileUseCase: IDeleteLocalProfileUseCase,
     private val obtainLocalProfileUseCase: IObtainLocalProfileUseCase,
     private val saveLocalProfileUseCase: ISaveLocalProfileUseCase,

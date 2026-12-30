@@ -21,8 +21,8 @@ class ProfileRemoteRepository(
     override suspend fun fetchProfileInfo(
         profile: String,
         pageNumber: Int,
-    ): Pair<Flow<UserProfileModel?>, Flow<Int>> =
-        withContext(dispatcher) {
+    ): Pair<Flow<UserProfileModel?>, Flow<Int>> {
+        return withContext(dispatcher) {
             remoteFetcher
                 .call<ProfileModel>(
                     call = {
@@ -41,6 +41,7 @@ class ProfileRemoteRepository(
                     },
                 )
         }
+    }
 
     private fun provideUserProfileResultFlows(
         success: Flow<UserProfileModel?> = emptyFlow(),

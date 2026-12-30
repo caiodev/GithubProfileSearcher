@@ -3,7 +3,7 @@ package githubprofilesearcher.caiodev.com.br.githubprofilesearcher.domain.featur
 import githubprofilesearcher.caiodev.com.br.githubprofilesearcher.domain.feature.profile.model.UserProfile
 import githubprofilesearcher.caiodev.com.br.githubprofilesearcher.domain.feature.profile.repository.IProfileDatabaseRepository
 
-class UpdateLocalProfileUseCase(
+internal class UpdateLocalProfileUseCase(
     private val profileDatabaseRepository: IProfileDatabaseRepository,
 ) : IUpdateLocalProfileUseCase {
     override suspend fun invoke(profileList: List<UserProfile>) {

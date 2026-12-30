@@ -2,7 +2,7 @@ package githubprofilesearcher.caiodev.com.br.githubprofilesearcher.domain.featur
 
 import githubprofilesearcher.caiodev.com.br.githubprofilesearcher.domain.feature.profile.repository.IProfileDatabaseRepository
 
-class DeleteLocalProfileUseCase(
+internal class DeleteLocalProfileUseCase(
     private val profileDatabaseRepository: IProfileDatabaseRepository,
 ) : IDeleteLocalProfileUseCase {
     override suspend fun invoke() {
